@@ -13,4 +13,5 @@ CREATE TABLE autor (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
     nacionalidade VARCHAR(255)
+    ano_nascimento INT NOT NULL
 );

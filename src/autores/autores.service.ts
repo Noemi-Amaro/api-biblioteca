@@ -8,14 +8,14 @@ import { CreateAutorDto } from './dto/create-autor.dto'; // regras
 export class AutoresService {
     constructor (private readonly databaseService: DatabaseService){}
     async criar ( createAutorDto : CreateAutorDto) {// recebendo o valor 
-        const { nome, nacionalidade}= createAutorDto;
+        const { nome, nacionalidade, ano_nascimento }= createAutorDto;
 
         // fará a inserção das informações no nosso banco de dados
         const sql = `  
         INSERT INTO autor (
-        nome, nacionalidade
+        nome, nacionalidade, ano_nascimento
         )
-        VALUES (?, ?)
+        VALUES (?, ?, ?)
         `;
 
         // executa o INSERT
@@ -29,7 +29,8 @@ export class AutoresService {
                 // O insertId contém o ID gerado pelo banco com o auto incremento
                 id: resultado.insertId,
                 nome,
-               nacionalidade
+               nacionalidade,
+               ano_nascimento
             }
         };
     }

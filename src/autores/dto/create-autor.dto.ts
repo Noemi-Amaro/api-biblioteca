@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty } from "class-validator";
+import { IsString, IsNotEmpty, IsInt, Min } from "class-validator";
 
 export class CreateAutorDto {
     @IsString() // Tem que ser string
@@ -8,4 +8,8 @@ export class CreateAutorDto {
     @IsString()
     @IsNotEmpty()
     nacionalidade: string;
+
+    @IsInt()
+    @Min(0)
+    ano_nascimento: number;
 }
