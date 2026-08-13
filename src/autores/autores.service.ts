@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { ResultSetHeader } from 'mysql2';   
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';   
 import { DatabaseService } from 'src/database/database.service';  // acesso ao banco de dados  
 import { CreateAutorDto } from './dto/create-autor.dto'; // regras
+import { NotFoundError } from 'rxjs';
 
 
 @Injectable()
@@ -20,18 +21,40 @@ export class AutoresService {
 
         // executa o INSERT
          const resultado = await this.databaseService.query(sql, [
-            nome, nacionalidade
+            nome, nacionalidade, ano_nascimento
         ]) as ResultSetHeader;
 
         return {
             mensagem: 'Autor cadastrado com sucesso',
             autor: {
                 // O insertId contém o ID gerado pelo banco com o auto incremento
-                id: resultado.insertId,
+                id: resultado.insertId, // ele cria um resultado esperado do banco de dados
                 nome,
                nacionalidade,
                ano_nascimento
             }
         };
+    }
+
+    // 12/08/2026
+    async listarTodos(){
+        const resultado = await this.databaseService.query(
+            'SELECT * FROM autor'
+        );
+        return resultado;
+
+    }
+
+    async buscarPorId(id: number){
+        const resultado = await this.databaseService.query(
+            'SELECT * FROM autor WHERE id = ?', [id]
+        ) as RowDataPacket[];
+
+        if (resultado.length === 0){
+            throw new NotFoundException(
+                'Autor não encontrado'
+            ); 
+        }
+         return resultado[0];
     }
 }

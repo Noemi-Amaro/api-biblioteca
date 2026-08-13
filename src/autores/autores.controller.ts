@@ -1,4 +1,4 @@
-import { Controller, Body, Post } from '@nestjs/common';
+import { Controller, Body, Post, Get, ParseIntPipe, Param} from '@nestjs/common';
 import { CreateAutorDto } from './dto/create-autor.dto';
 import { AutoresService } from './autores.service';                         
 
@@ -11,5 +11,18 @@ export class AutoresController {
     @Post ()
     criar (@Body() createAutorDto : CreateAutorDto){
         return this.autoresService.criar(createAutorDto);
+    };
+
+    @Get()
+    listarTodos(){
+        return this.autoresService.listarTodos();
     }
+
+    @Get(':id')
+    buscarPorId(
+        @Param('id', ParseIntPipe) id: number
+    ){
+        return this.autoresService.buscarPorId(id);
+    }
+
 }
