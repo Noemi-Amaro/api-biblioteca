@@ -1,6 +1,7 @@
-import { Controller, Body, Post, Get, ParseIntPipe, Param} from '@nestjs/common';
+import { Controller, Body, Post, Get, ParseIntPipe, Param, Put, Delete} from '@nestjs/common';
 import { CreateAutorDto } from './dto/create-autor.dto';
-import { AutoresService } from './autores.service';                         
+import { AutoresService } from './autores.service';    
+import { updateAutorDto } from './dto/update-autor.dto';                         
 
 @Controller('autores')
 export class AutoresController {
@@ -25,4 +26,14 @@ export class AutoresController {
         return this.autoresService.buscarPorId(id);
     }
 
+    @Put(':id')
+    atualizar(@Param('id', ParseIntPipe) id: number, @Body() dados:updateAutorDto){
+                return this.autoresService.atualizar(id, dados);
+            }
+
+    @Delete(':id')
+        remover(@Param('id',  ParseIntPipe) id:number){
+            return this.autoresService.remover(id);
+
+        }        
 }

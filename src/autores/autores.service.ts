@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { ResultSetHeader, RowDataPacket } from 'mysql2';   
 import { DatabaseService } from 'src/database/database.service';  // acesso ao banco de dados  
 import { CreateAutorDto } from './dto/create-autor.dto'; // regras
-import { NotFoundError } from 'rxjs';
+import { updateAutorDto } from './dto/update-autor.dto';    
 
 
 @Injectable()
@@ -57,4 +57,26 @@ export class AutoresService {
         }
          return resultado[0];
     }
+
+    async atualizar(id: number, dados: updateAutorDto){
+        await this.buscarPorId(id);
+        await this.databaseService.query(
+            'UPDATE autor SET nome = ?, nacionalidade = ?, ano_nascimento = ? WHERE id = ?',
+            [dados.nome, dados.nacionalidade, dados.ano_nascimento, id]
+        );
+        return {
+            mensagem: 'Autor atualizado com sucesso'
+        };
+}
+
+    // Deletar autor cadastrado no bd
+    async remover(id:number){
+        await this.buscarPorId(id);
+         await this.databaseService.query(
+            'DELETE FROM autor WHERE id = ?', [id]
+        );
+         return {
+            mensagem: 'Autor excluido com sucesso'
+        };
+}
 }

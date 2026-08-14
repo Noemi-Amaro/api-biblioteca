@@ -1,6 +1,7 @@
-import { Controller, Body, Post, Get,Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Body, Post, Get,Param, ParseIntPipe, Put, Delete } from '@nestjs/common';
 import { CreateLivroDto } from './dto/create-livro.dto';
 import { LivrosService } from './livros.service'
+import { updateLivroDto } from './dto/update-livro.dto';
 
 @Controller('livros')
 export class LivrosController {
@@ -28,5 +29,20 @@ export class LivrosController {
     ) {
         return this.livrosService.buscaPorId(id);
     }
+
+    //13/08/2026
+    // Define o endpoint PUT livros/:id
+    @Put(':id')
+    atualizar(
+        @Param('id') id: number, @Body() dados:updateLivroDto){
+        return this.livrosService.atualizar(id, dados);
+    }
+
+    // Define o endpoint DELETE /livros/:id
+    @Delete(':id')
+        remover(@Param('id') id:number){
+            return this.livrosService.remover(id);
+
+        }
 }
 
