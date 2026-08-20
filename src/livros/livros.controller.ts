@@ -2,7 +2,7 @@ import { Controller, Body, Post, Get,Param, ParseIntPipe, Put, Delete } from '@n
 import { CreateLivroDto } from './dto/create-livro.dto';
 import { LivrosService } from './livros.service'
 import { updateLivroDto } from './dto/update-livro.dto';
-import { ApiTags, ApiResponse, ApiOperation } from '@nestjs/swagger'
+import { ApiTags, ApiResponse, ApiOperation, ApiBearerAuth } from '@nestjs/swagger'
 import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 
@@ -28,6 +28,7 @@ export class LivrosController {
         description: 'Não foi possível cadastrar o livro'
     })
     @UseGuards(AuthGuard)
+    @ApiBearerAuth()
     criar(@Body() createLivroDto : CreateLivroDto){ // método
         // O @Body captura os dados enviados no corpo da requisição
         // O DTO define como esses dados deverão ser validados.

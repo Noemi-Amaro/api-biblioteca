@@ -24,6 +24,7 @@ async function bootstrap() {
   .setTitle('API biblioteca') // TÍTULO DO DOCUMENTO
   .setDescription('API para gerenciamento da biblioteca') // DESCRIÇÃO
   .setVersion('1,0') // VERSÃO DO DOCUMENTO
+  .addBearerAuth()
   .build() // COMANDO PARA A CONSTRUÇÃO
 
   const documento = SwaggerModule.createDocument(app, config);

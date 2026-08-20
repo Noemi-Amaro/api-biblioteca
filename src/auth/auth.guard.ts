@@ -18,7 +18,7 @@ export class AuthGuard implements CanActivate {
         }
 
         // Separa o tipo (Bearer) do valor do token (a partir da propriedade authorization)
-        const [tipo, token] = authorization.split('');
+        const [tipo, token] = authorization.split(' ');
 
         if(tipo !== "Bearer" || !token){
             throw new UnauthorizedException('Token inválido');
