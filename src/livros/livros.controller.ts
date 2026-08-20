@@ -3,6 +3,8 @@ import { CreateLivroDto } from './dto/create-livro.dto';
 import { LivrosService } from './livros.service'
 import { updateLivroDto } from './dto/update-livro.dto';
 import { ApiTags, ApiResponse, ApiOperation } from '@nestjs/swagger'
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from 'src/auth/auth.guard';
 
 @ApiTags('Livros') // Coloca uma Tag chamada "Livros"
 
@@ -25,7 +27,8 @@ export class LivrosController {
         status: 404,
         description: 'Não foi possível cadastrar o livro'
     })
-    criar(@Body() createLivroDto : CreateLivroDto){
+    @UseGuards(AuthGuard)
+    criar(@Body() createLivroDto : CreateLivroDto){ // método
         // O @Body captura os dados enviados no corpo da requisição
         // O DTO define como esses dados deverão ser validados.
         return this.livrosService.criar(createLivroDto);
