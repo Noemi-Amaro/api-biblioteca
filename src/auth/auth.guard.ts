@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";   
 import { JwtService } from "@nestjs/jwt";
-import { Observable } from "rxjs";
 
+@Injectable()
 // Essa classe irá determinar se uma requisição pode continuar ou não
 export class AuthGuard implements CanActivate {
     constructor (private readonly jwtService:JwtService) {}
