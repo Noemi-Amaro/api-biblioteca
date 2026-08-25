@@ -1,8 +1,9 @@
-import { Controller, Body, Post, Get, ParseIntPipe, Param, Put, Delete} from '@nestjs/common';
+import { Controller, Body, Post, Get, ParseIntPipe, Param, Put, Delete, UseGuards} from '@nestjs/common';
 import { CreateAutorDto } from './dto/create-autor.dto';
 import { AutoresService } from './autores.service';    
 import { updateAutorDto } from './dto/update-autor.dto';  
 import { ApiTags, ApiResponse, ApiOperation } from '@nestjs/swagger'                      
+import { AuthGuard } from 'src/auth/auth.guard';
 
 @ApiTags('Autores') // coloca uma tag chamada autores
 
@@ -25,6 +26,7 @@ export class AutoresController {
         description: 'Autor não cadastrado'
     })
 
+    @UseGuards(AuthGuard) // Bloqueia o cadastro para usuários não autenticados
     criar (@Body() createAutorDto : CreateAutorDto){
         return this.autoresService.criar(createAutorDto);
     };
