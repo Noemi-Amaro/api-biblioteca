@@ -24,7 +24,7 @@ async function buscarLivros(){
         if (!resposta.ok){
             throw new Error('Não foi possível buscar os livros');
         };
-        // Converte a repsosta da API para um objeto JavaScrip
+        // Converte a resposta da API para um objeto JavaScript
         const livros = await resposta.json();
         // Envia os livros encontrados para a função responsável pela exibição deles na tela
         mostrarLivros(livros);

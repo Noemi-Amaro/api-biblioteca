@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { AutoresController } from './autores.controller';
 import { AutoresService } from './autores.service';
-import { DatabaseModule } from 'src/database/database.module';    
+import { DatabaseModule } from 'src/database/database.module';
+import { AuthModule } from 'src/auth/auth.module';      
 
 @Module({
-  imports: [DatabaseModule], // importação
+  imports: [DatabaseModule, AuthModule], // importação
   controllers: [AutoresController],
   providers: [AutoresService]
 })

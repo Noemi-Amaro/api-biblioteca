@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsInt, Min } from "class-validator";
+import { IsString, IsNotEmpty, IsInt, Min, IsPositive } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";  
 
 export class CreateAutorDto {
@@ -19,7 +19,8 @@ export class CreateAutorDto {
     nacionalidade: string;
 
     @IsInt()
-    @Min(0)
+    //@Min(0)
+    @IsPositive()
     @ApiProperty({
         example: 1839,
         description: 'Ano de nascimento do autor'

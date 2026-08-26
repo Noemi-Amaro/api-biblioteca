@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca - Autores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container">
+      <h1>Biblioteca</h1>
+      <p>Sistema de gerenciamento de autores</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Balão de mensagens dinâmicas -->
+    <div id="mensagem" class="mensagem" style="display: none;"></div>
+
+    <!-- Seção do Formulário -->
+    <section class="card">
+      <div class="titulo-secao">
+        <div>
+          <h2>Cadastrar novo autor</h2>
+          <p>Preencha os dados abaixo para cadastrar um autor.</p>
+        </div>
+      </div>
+
+      <form id="form-autor">
+        <div class="grupo-formulario">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required placeholder="Ex: Machado de Assis">
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="nacionalidade">Nacionalidade</label>
+          <input type="text" id="nacionalidade" placeholder="Ex: Brasileira">
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="ano_nascimento">Ano de Nascimento</label>
+          <input type="number" id="ano_nascimento" placeholder="Ex: 1839">
+        </div>
+
+        <div class="area-botao">
+          <button type="submit" id="botao-salvar" class="botao botao-principal">Cadastrar autor</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Seção da Tabela -->
+    <section class="card">
+      <div class="titulo-secao">
+        <div>
+          <h2>Autores cadastrados</h2>
+          <p>Confira os autores cadastrados no sistema.</p>
+        </div>
+      </div>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Nacionalidade</th>
+              <th>Ano de Nascimento</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-autores">
+            <tr class="linha-vazia">
+              <td colspan="5">Nenhum autor carregado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Biblioteca • Integração Front-End + API
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@ import { Controller, Body, Post, Get, ParseIntPipe, Param, Put, Delete, UseGuard
 import { CreateAutorDto } from './dto/create-autor.dto';
 import { AutoresService } from './autores.service';    
 import { updateAutorDto } from './dto/update-autor.dto';  
-import { ApiTags, ApiResponse, ApiOperation } from '@nestjs/swagger'                      
+import { ApiTags, ApiResponse, ApiOperation, ApiBearerAuth } from '@nestjs/swagger'                      
 import { AuthGuard } from 'src/auth/auth.guard';
 
 @ApiTags('Autores') // coloca uma tag chamada autores
@@ -26,12 +26,13 @@ export class AutoresController {
         description: 'Autor não cadastrado'
     })
 
-    @UseGuards(AuthGuard) // Bloqueia o cadastro para usuários não autenticados
+    //@UseGuards(AuthGuard) // Bloqueia o cadastro para usuários não autenticados}
+    //@ApiBearerAuth()
     criar (@Body() createAutorDto : CreateAutorDto){
         return this.autoresService.criar(createAutorDto);
     };
 
-    //-----------------------------------------------
+    //---------------------------------------------------------------------------
     @Get()
     @ApiOperation({
         summary: 'Retorna todos os autores cadastrados'
@@ -48,7 +49,7 @@ export class AutoresController {
         return this.autoresService.listarTodos();
     }
 
-    //----------------------------------------------
+    //----------------------------------------------------------------------------
     @Get(':id')
      @ApiOperation({
         summary: 'Localizar autor pelo ID'
@@ -67,7 +68,7 @@ export class AutoresController {
         return this.autoresService.buscarPorId(id);
     }
 
-    //-------------------------------------------
+    //------------------------------------------------------------------------------
     @Put(':id')
     @ApiOperation({
         summary: 'Atualizar autor pelo ID'
@@ -84,7 +85,7 @@ export class AutoresController {
                 return this.autoresService.atualizar(id, dados);
             }
 
-    //-------------------------------------------------
+    //----------------------------------------------------------------------------------
     @Delete(':id')
     @ApiOperation({
         summary: 'Remover um autor por ID'
